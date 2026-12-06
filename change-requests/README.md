@@ -19,3 +19,4 @@ The 03B through 03E wave landed as one PR (the population wave) rather than four
 - [CR-IS-CAT-03C: ISS Record Standard](./CR-IS-CAT-03C-record-standard.md)
 - [CR-IS-CAT-03D: ISS Catalogue Population](./CR-IS-CAT-03D-population.md)
 - [CR-IS-CAT-03E: ISS Cross-Catalogue Integration](./CR-IS-CAT-03E-cross-catalogue.md)
+| [CR-IS-CAT-03F](CR-IS-CAT-03F-registration.md) | Registration as the dea:InformationSystemService Catalog Home | **Landed (this PR)** | CR-022F re-allocation companion: metamodel CR-MET-023 repoints here; register row follows in dea-governance CR-023. No record/layout changes. |

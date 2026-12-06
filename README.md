@@ -120,3 +120,14 @@ dea-catalog-information-system-services/
 ## Contributing
 
 Population requires an approved change request. See [docs/FOUNDATIONS.md](./docs/FOUNDATIONS.md) for admission criteria, evidence requirements, and the process a record must follow; see [docs/RECORD-STANDARD.md](./docs/RECORD-STANDARD.md) for what a populated record must contain.
+
+
+## Registration
+
+Registered 2026-12-06 as the canonical `dea:InformationSystemService`
+catalogue home (metamodel `catalog_repo` pointer: dea-metamodel
+CR-MET-023, ordered before the portfolio-register refresh in
+dea-governance CR-023). This resolves the CR-022F dual-home finding by
+re-allocation: the platform-services home retains only the
+`dea:PlatformService` specialisation; the 623 records of this catalogue
+are the home population (CR-IS-CAT-03B..03E).

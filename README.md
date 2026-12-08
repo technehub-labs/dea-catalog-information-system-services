@@ -24,8 +24,8 @@ Choose the route that best matches the question you are trying to answer.
 | Integration or API architect / engineer | [Integration and engineering](#integration-and-engineering) | Which interfaces expose a service? What is the distinction between an ISS contract, an interface and an API contract? |
 | Procurement, commercial or vendor manager | [Sourcing and commercial analysis](#sourcing-and-commercial-analysis) | What service capability is required independently of vendor product choices? What evidence supports the requirement? |
 | Governance, risk or assurance practitioner | [Governance and assurance](#governance-and-assurance-value) | What is admitted, evidenced, approved, active or subject to review? |
-| Researcher, learner or catalogue contributor | [Learning and contribution](#learning-and-contribution) | How is ISS defined, classified, evidenced, validated and changed? |
-| AI agent or machine consumer | [Machine consumption](#machine-consumption) | Which files are authoritative? How should identifiers, relationships, provenance and evidence be interpreted? |
+| Researcher, learner or catalogue contributor | [Learning and contribution](#10-learning-and-contribution) | How is ISS defined, classified, evidenced, validated and changed? |
+| AI agent or machine consumer | [Machine consumption](#9-machine-consumption) | Which files are authoritative? How should identifiers, relationships, provenance and evidence be interpreted? |
 
 **A useful first inspection:** read [the Foundations](./docs/FOUNDATIONS.md), review [the four-axis taxonomy](./docs/TAXONOMY.md), then inspect a representative [service record](./entities/v1-alpha/services/card-payment-network/dea-information-system-service-card-payment-network-authorization-clearing-settlement-transaction-authorization/service.yaml).
 

@@ -4,7 +4,7 @@
 |---|---|
 | **CR id** | CR-IS-CAT-03G |
 | **Title** | Pinned IFI target resolution and ISS exposure-pointer conformance |
-| **Status** | Proposed |
+| **Status** | Implemented (merged in PR #4) |
 | **Date** | 2026-12-08 |
 | **Repository** | `technehub-labs/dea-catalog-information-system-services` |
 | **Owner** | ISS catalogue |

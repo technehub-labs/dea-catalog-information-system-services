@@ -112,7 +112,7 @@ Later change requests cite these decisions by number.
 
 ## 8. Programme shape
 
-The ISS catalogue follows the five-change-request programme established for the IS family.
+The ISS catalogue is advanced through explicit, independently reviewable change requests in the IS semantic-architecture programme.
 
 | CR | Scope | Gates |
 |---|---|---|

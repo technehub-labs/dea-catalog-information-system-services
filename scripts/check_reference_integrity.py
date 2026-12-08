@@ -144,7 +144,7 @@ def main() -> int:
             if pair not in registry_pairs:
                 findings.append(
                     f"{relative}: exposed_via target {target} has no matching "
-                    "ISS-owned dea:exposes assertion in {REGISTRY_PATH.relative_to(REPO)}"
+                    f"ISS-owned dea:exposes assertion in {REGISTRY_PATH.relative_to(REPO)}"
                 )
 
     for pair in sorted(registry_pairs - record_pairs):

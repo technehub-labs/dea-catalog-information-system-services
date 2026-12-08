@@ -19,8 +19,8 @@ The query interface is a read-only local utility. It must preserve the authority
 ## 2. Scope
 
 1. Add `scripts/query_catalogue.py` with deterministic JSON and CSV output.
-2. Support exact filters for system class, the four taxonomy axes, lifecycle and governance status, provider and interface pointers, and relationship attributes.
-3. Support case-insensitive text search over service identity and contract-facing text.
+2. Support exact filters for system class, the four taxonomy axes, lifecycle and governance status, provider and interface pointers, and relationship attributes, plus text matching against consumer descriptions.
+3. Support case-insensitive text search over service identity and contract-facing text, plus a dedicated consumer-description filter.
 4. Support one-hop traversal of ISS-owned `dea:provides` and `dea:exposes` assertions from a known related identifier.
 5. Include source record paths, full record content in JSON, matching ISS relationships and source pins in the result envelope.
 6. Document command usage, filter semantics, output fields and interpretation limits.

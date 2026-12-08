@@ -32,7 +32,10 @@ python3 scripts/query_catalogue.py \
   --lifecycle-status active \
   --approval-status proposed
 
-# Find services for a consumer description\npython3 scripts/query_catalogue.py --consumer "internal application"\n\n# Find services provided by a specific component
+# Find services for a consumer description
+python3 scripts/query_catalogue.py --consumer "internal application"
+
+# Find services provided by a specific component
 python3 scripts/query_catalogue.py \
   --provider-id dea:information-system-component-api-gateway
 
@@ -56,7 +59,8 @@ python3 scripts/query_catalogue.py --format csv --output build/iss-services.csv
 | Option | Matching rule |
 |---|---|
 | `--id` | Exact canonical ISS identifier |
-| `--text` | Case-insensitive substring across ID, name, description, offering and consumers |\n| `--consumer` | Case-insensitive substring within `service_contract.consumers` only |
+| `--text` | Case-insensitive substring across ID, name, description, offering and consumers |
+| `--consumer` | Case-insensitive substring within `service_contract.consumers` only |
 | `--system-class` | Exact `system-class:` tag value |
 | `--service-kind` | Exact `service_kind` value |
 | `--consumer-class` | Exact `consumer_class` value |

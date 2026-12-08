@@ -272,7 +272,7 @@ The ISS documentation was originally written while the Integration Interface cat
 The current [Integration Interfaces catalogue](https://github.com/technehub-labs/dea-catalog-integration-interfaces) contains **627 admitted interface records** and **627 asserted `dea:exposes` edges**. Its population composition is documented in [CR-IS-CAT-04B](https://github.com/technehub-labs/dea-catalog-integration-interfaces/blob/main/change-requests/CR-IS-CAT-04B-population.md):
 
 - **622** interfaces were deterministically derived from ISS service exposures.
-- **Five** legacy anchors were retained to preserve existing ISF and ISC registry references. The API Gateway Public Interface anchor is also one of the 623 ISS-declared exposures, so it overlaps the derived population rather than adding a 628th record.
+- **Five** legacy anchors were retained to preserve existing ISF and ISC registry references. The API Gateway Public Interface anchor is also one of the 623 ISS-declared exposure targets, so it does not add a 628th unique record.
 - The five anchors are `identity-api`, `api-gateway-public`, `identity-broker-public`, `employee-portal-internal` and `agent-orchestrator-internal`.
 
 The relationship breakdown is **624 service-originating** and **3 component-originating** edges. The 624 service edges comprise the 623 ISS-declared exposure targets plus one additional legacy edge: `dea:information-system-service-identity-service → dea:integration-interface-identity-api`. That second Identity Service boundary is retained because the ISF registry already references it (`rel:identity-service-exposes-identity-api`). It is owned by the IFI catalogue and is not an omitted ISS record pointer. The three component-originating anchors preserve ISC references.
@@ -592,6 +592,7 @@ The catalogue is designed for deterministic inspection and machine processing. I
 | `relationships/v1-alpha/relationships.yaml` | Traverse typed relationship assertions |
 | `docs/TAXONOMY.md` | Interpret controlled classification vocabularies |
 | `docs/RECORD-STANDARD.md` | Interpret evidence and record requirements |
+| `docs/CROSS-CATALOGUE-REFERENCE-STATUS.md` | Inspect pinned ISC/IFI target snapshots, reconciled exposure pairs and legacy-anchor exceptions |
 | `docs/is-semantic-architecture/target-id-snapshots.yaml` | Resolve ISC provider and IFI exposure references reproducibly against pinned target IDs |
 | `docs/is-semantic-architecture/forward-declarations.yaml` | Inspect historical declarations; snapshot membership determines whether each target remains forward-declared or is now resolved |
 

@@ -269,23 +269,27 @@ OpenDEA catalogues are separate governed assets. This repository owns the ISS re
 
 The ISS documentation was originally written while the Integration Interface catalogue was empty. That is no longer the current repository landscape.
 
-The current [Integration Interfaces catalogue](https://github.com/technehub-labs/dea-catalog-integration-interfaces) reports:
+The current [Integration Interfaces catalogue](https://github.com/technehub-labs/dea-catalog-integration-interfaces) contains **627 admitted interface records** and **627 asserted `dea:exposes` edges**. Its population composition is documented in [CR-IS-CAT-04B](https://github.com/technehub-labs/dea-catalog-integration-interfaces/blob/main/change-requests/CR-IS-CAT-04B-population.md):
 
-- **627 admitted Integration Interface records**;
-- **627 asserted `dea:exposes` edges** in its relationship registry;
-- **624 service-originating exposure edges** and **3 component-originating exposure edges**.
+- **622** interfaces were deterministically derived from ISS service exposures.
+- **Five** legacy anchors were retained to preserve existing ISF and ISC registry references. The API Gateway Public Interface anchor is also one of the 623 ISS-declared exposures, so it overlaps the derived population rather than adding a 628th record.
+- The five anchors are `identity-api`, `api-gateway-public`, `identity-broker-public`, `employee-portal-internal` and `agent-orchestrator-internal`.
 
-These figures are from the current IFI catalogue documentation and should be checked against its registry when performing detailed impact analysis. They are not interchangeable with the 623 ISS record count: one is a count of service records, the other is a count of relationship assertions. The difference must not be flattened into an assumed one-to-one mapping.
+The relationship breakdown is **624 service-originating** and **3 component-originating** edges. The 624 service edges comprise the 623 ISS-declared exposure targets plus one additional legacy edge: `dea:information-system-service-identity-service → dea:integration-interface-identity-api`. That second Identity Service boundary is retained because the ISF registry already references it (`rel:identity-service-exposes-identity-api`). It is owned by the IFI catalogue and is not an omitted ISS record pointer. The three component-originating anchors preserve ISC references.
 
-The ISS repository's [forward-declarations file](./docs/is-semantic-architecture/forward-declarations.yaml) still describes the IFI repository as empty at the 2026-11-11 slice and names CR-IS-CAT-04B as the population owner. That statement is historical and now stale relative to the populated IFI repository. The file, pinned target snapshots and reference-integrity gate need a separate reconciliation tranche. Until that reconciliation lands, consumers should distinguish the current IFI catalogue state from the historical forward-declaration state held in this repository. Do not assume that every local pinned reference has already been refreshed merely because the target catalogue now contains records.
+#### ISS-side resolution
 
-The IFI catalogue's [Conceptual Models](https://github.com/technehub-labs/dea-catalog-integration-interfaces/blob/main/docs/CONCEPTUAL-MODEL.md) are a useful companion for understanding authority boundaries, service/component exposure, API specification and the difference between asserted and contextual relationships.
+Under [CR-IS-CAT-03G](./change-requests/CR-IS-CAT-03G-ifi-reference-resolution.md), this repository now vendors **627 IFI target IDs** from IFI commit `66d826baa0e4d43c36081be0c4601da797716867`. All **623** ISS `exposed_via` targets resolve against that pinned snapshot. The ISS relationship registry contains 623 service-originating `dea:exposes` assertions, and the reference-integrity gate checks that those assertions agree with the record pointers. The 623 entries in [forward-declarations.yaml](./docs/is-semantic-architecture/forward-declarations.yaml) remain as historical provenance; they are no longer active forward references.
+
+See [Cross-Catalogue Reference Status](./docs/CROSS-CATALOGUE-REFERENCE-STATUS.md) for the pinned commits, counts, relationship-set reconciliation and legacy-anchor treatment. The IFI catalogue's [Conceptual Models](https://github.com/technehub-labs/dea-catalog-integration-interfaces/blob/main/docs/CONCEPTUAL-MODEL.md) remain a useful companion for understanding authority boundaries and relationship semantics.
 
 ### 4.2 API Contracts: a distinct entity and responsibility
 
-The [API Contracts catalogue](https://github.com/technehub-labs/dea-catalog-api-contracts) defines `dea:API` as a contract artefact specifying the request/response shape of a service interface. It is not the service itself and it is not the Integration Interface entity.
+The [API Contracts catalogue](https://github.com/technehub-labs/dea-catalog-api-contracts) defines `dea:API` as a contract artefact specifying the request/response shape of an interface. It is not the service itself and it is not the Integration Interface entity.
 
-Its current README describes a foundation whose population remains gated. The `dea:specifies` relationship is defined as the API-to-interface semantic relationship, but this README does not claim that a populated API record set or a complete set of asserted API-to-interface edges exists. Follow the API catalogue's own status and change-control artefacts for its current admission position.
+The API catalogue has **627 canonical API records**, admitted under [CR-API-CAT-02](https://github.com/technehub-labs/dea-catalog-api-contracts/blob/main/change-requests/CR-API-CAT-02-initial-api-contract-population.md), with its [CATALOG.yaml](https://github.com/technehub-labs/dea-catalog-api-contracts/blob/main/CATALOG.yaml) reporting 627 canonical entities. Each API record carries its own `specifies` relationship assertion to the corresponding interface. The API population is distinct from the 627 IFI records: the two catalogues describe different entities with different identifier namespaces and record structures.
+
+**Documentation observation:** the API catalogue README still contains pre-population wording that says its population is gated. Its CATALOG and CR-API-CAT-02 establish the populated state; the README should be reconciled by that catalogue's owner.
 
 ### 4.3 Repository naming and identity
 
@@ -588,8 +592,8 @@ The catalogue is designed for deterministic inspection and machine processing. I
 | `relationships/v1-alpha/relationships.yaml` | Traverse typed relationship assertions |
 | `docs/TAXONOMY.md` | Interpret controlled classification vocabularies |
 | `docs/RECORD-STANDARD.md` | Interpret evidence and record requirements |
-| `docs/is-semantic-architecture/target-id-snapshots.yaml` | Resolve references reproducibly against pinned target IDs |
-| `docs/is-semantic-architecture/forward-declarations.yaml` | Inspect historically declared unresolved target references and their owners |
+| `docs/is-semantic-architecture/target-id-snapshots.yaml` | Resolve ISC provider and IFI exposure references reproducibly against pinned target IDs |
+| `docs/is-semantic-architecture/forward-declarations.yaml` | Inspect historical declarations; snapshot membership determines whether each target remains forward-declared or is now resolved |
 
 ### 9.2 Rules for AI agents and automated tools
 
@@ -630,6 +634,7 @@ For generated analysis, report the source commit or snapshot pin, selection crit
 | [`docs/FOUNDATIONS.md`](./docs/FOUNDATIONS.md) | Scope, admission method, rationale, cross-catalogue policy and decision register |
 | [`docs/TAXONOMY.md`](./docs/TAXONOMY.md) | Four classification axes, controlled terms and duplicate interpretation |
 | [`docs/RECORD-STANDARD.md`](./docs/RECORD-STANDARD.md) | Record fields, evidence bar and provenance requirements |
+| [`docs/CROSS-CATALOGUE-REFERENCE-STATUS.md`](./docs/CROSS-CATALOGUE-REFERENCE-STATUS.md) | Pinned ISC/IFI reference state, population reconciliation and legacy-anchor exceptions |
 | `docs/is-semantic-architecture/` | Pinned target snapshots and forward-declaration records |
 | `schemas/` | Catalogue-instance JSON Schema projection |
 | `entities/v1-alpha/services/` | Admitted service records and system-class indexes |

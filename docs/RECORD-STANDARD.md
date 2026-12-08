@@ -21,7 +21,7 @@ Established by `CR-IS-CAT-03C`. This document defines what a populated record mu
 | `service_contract.consumers` | At least one; a service with no consumer is a capability nobody asked for (tenet 2) |
 | `service_contract.contract_status` | One cell of the contract-maturity axis (TAXONOMY 2.4) |
 | `provided_by` | At least one canonical component or service id resolving against the vendored ISC snapshot (criterion 3) |
-| `exposed_via` | Integration interface ids, forward-declared to the IF catalogue when the target has not landed |
+| `exposed_via` | Canonical Integration Interface IDs resolving against the pinned IFI snapshot; a forward declaration is permitted only while a target is absent from that snapshot |
 | `specializes` | Present only for platform-runtime records, value `dea:entity-platform-service` (D-6) |
 | `governance.source_and_evidence` | Must contain a `Metamodel clause:` citation and an `Admitting CR:` citation (criterion 4) |
 | `metadata.cr`, `metadata.created_by`, `metadata.created_date` | Provenance, always present |

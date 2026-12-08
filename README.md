@@ -20,10 +20,10 @@ Choose the route that best matches the question you are trying to answer.
 |---|---|---|
 | Business leader, sponsor or capability owner | [Business and service ownership](#business-and-service-ownership) | What services support an outcome? Who consumes them? Where are service dependencies and ownership boundaries? |
 | Product, process or business analyst | [Business architecture and analysis](#business-architecture-and-analysis) | Which system services support a process or capability? What does a service offer and to whom? |
-| Enterprise, domain or solution architect | [Architecture and design](#architecture-and-design) | How do functions, components, services and interfaces relate? Which service contracts can be reused? |
+| Enterprise, domain or solution architect | [Enterprise and solution architecture](#enterprise-and-solution-architecture) | How do functions, components, services and interfaces relate? Which service contracts can be reused? |
 | Integration or API architect / engineer | [Integration and engineering](#integration-and-engineering) | Which interfaces expose a service? What is the distinction between an ISS contract, an interface and an API contract? |
 | Procurement, commercial or vendor manager | [Sourcing and commercial analysis](#sourcing-and-commercial-analysis) | What service capability is required independently of vendor product choices? What evidence supports the requirement? |
-| Governance, risk or assurance practitioner | [Governance and assurance](#governance-and-assurance) | What is admitted, evidenced, approved, active or subject to review? |
+| Governance, risk or assurance practitioner | [Governance and assurance](#governance-and-assurance-value) | What is admitted, evidenced, approved, active or subject to review? |
 | Researcher, learner or catalogue contributor | [Learning and contribution](#learning-and-contribution) | How is ISS defined, classified, evidenced, validated and changed? |
 | AI agent or machine consumer | [Machine consumption](#machine-consumption) | Which files are authoritative? How should identifiers, relationships, provenance and evidence be interpreted? |
 

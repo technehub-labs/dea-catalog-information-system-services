@@ -26,7 +26,7 @@ This single test resolves most boundary disputes. An authentication service offe
 | Implementation detail, deployment topology, runtime configuration | Those are component concerns (ISC) |
 | Protocol specification, endpoints, message formats | Those are integration-interface concerns (II) |
 | Functional behaviour the service performs internally | Those are function concerns (ISF) |
-| API definitions as a distinct artefact type | A service may be exposed through APIs; the API is a contract artefact, the service is the offered capability. Tracked in the governance register, pending `CR-013` |
+| API definitions as a distinct artefact type | A service may be exposed through APIs; the API is a contract artefact, the service is the offered capability. Governed separately in `dea-catalog-api-contracts`; the initial population of 627 canonical API records landed under `CR-API-CAT-02` |
 | Infrastructure primitives that are not software-platform services | Stay under Core `dea:Service` per the D-3 conditional disposition |
 
 The last row is the D-3 boundary and it is the one most likely to be contested. `dea:entity-platform-service` specialises ISS **only** when the record is genuinely a software-platform service. A managed database service is a platform service. A rack of physical servers is not; it stays under Core `dea:Service`. The per-record gate is a governance-register obligation, not a schema constraint.
@@ -63,12 +63,12 @@ References out of this catalogue are resolved, never assumed.
 
 | Rule | Statement |
 |---|---|
-| Resolution | Every cross-catalogue reference resolves against a vendored target-id snapshot pinned to a commit. |
-| Forward declaration | A reference whose target does not yet exist is permitted **only** when the target catalogue and the owning change request are both named. An unclassified reference is a hard CI failure. |
+| Resolution | `provided_by` references resolve against the vendored ISC snapshot; `exposed_via` references resolve against the vendored IFI snapshot. Both snapshots are pinned to exact commits. |
+| Forward declaration | A reference whose target does not yet exist is permitted **only** when the target catalogue and the owning change request are both named. Once the target appears in the pinned snapshot, it is resolved; the historical declaration may be retained for provenance. An unclassified reference is a hard CI failure. |
 | Rebase | When a target lands under a different identifier than declared, the referencing record is rebased and the rationale recorded. A forward reference is never left pointing at an identifier that will never exist. |
 | Verification | A forward declaration is re-verified against the live target repository at slice time, not assumed still pending. Target catalogues that have gained content since the declaration must be recorded as such. |
 
-The last rule exists because a snapshot claiming a target catalogue is empty, when it is not, will mislead the next reviewer indefinitely. `CR-IS-CAT-02F` found exactly this: two target catalogues had gained records while their snapshots still claimed emptiness.
+The last rule exists because a snapshot claiming a target catalogue is empty, when it is not, will mislead the next reviewer indefinitely. `CR-IS-CAT-02F` found exactly this: two target catalogues had gained records while their snapshots still claimed emptiness. The IFI targets declared under `CR-IS-CAT-03E` were re-verified under `CR-IS-CAT-03G`: all 623 ISS `exposed_via` targets resolve against the IFI snapshot pinned at `66d826baa0e4d43c36081be0c4601da797716867`. The 623 declaration entries remain as historical provenance; none is an active unresolved forward reference.
 
 ### Repository reality reconciliation
 
@@ -108,10 +108,11 @@ Later change requests cite these decisions by number.
 | **D7** | The repository carries the allocated canonical name; no rename is pending. | The allocation and the reality agree for ISS, so this catalogue introduces no rename debt. The other three IS-family catalogues are recorded in section 5. |
 | **D8** | Relationship connections are expressed in the relationship registry, never as inline state on the record. | Carried from metamodel CR-3. A connection asserted in two places is a connection that will be updated in one. |
 | **D9** | A service may provide a service (service-of-services). Nesting lives in the registry. | Permitted by `dea:provides` in the metamodel relationship matrix. Recording it as registry edges rather than record fields keeps nesting observable without duplicating it. |
+| **D10** | IFI targets resolve from a pinned interface-ID snapshot; legacy IFI anchors remain owned by the IFI catalogue. | Resolution must be reproducible without live lookups. The `identity-api` legacy anchor is a second boundary for the Identity Service retained for an ISF registry reference; it is not silently added to the ISS record's own `exposed_via` list. |
 
 ## 8. Programme shape
 
-The ISS catalogue follows the five-change-request programme established for the IS family.
+The ISS catalogue is advanced through explicit, independently reviewable change requests in the IS semantic-architecture programme.
 
 | CR | Scope | Gates |
 |---|---|---|
@@ -119,7 +120,9 @@ The ISS catalogue follows the five-change-request programme established for the 
 | CR-IS-CAT-03B | Taxonomy: ratify the four classification axes and their vocabularies | taxonomy gate |
 | CR-IS-CAT-03C | Documentation standard: per-record documentation template and evidence checklist | documentation gate |
 | CR-IS-CAT-03D | Population: admit the first records, resolving the ISC forward reference | population gates |
-| CR-IS-CAT-03E | Integration: cross-catalogue reference hardening, conformance reporting, governance handover | reference-integrity gate |
+| CR-IS-CAT-03E | Integration: relationship registry, forward declarations and initial reference-integrity gate | reference-integrity gate |
+| CR-IS-CAT-03F | Registration as the canonical `dea:InformationSystemService` catalogue home | registration and governance |
+| CR-IS-CAT-03G | Resolve ISS-to-IFI references against a pinned IFI snapshot; verify record pointers against ISS exposure assertions | expanded reference-integrity gate |
 
 Each slice is independently mergeable and CI-green. A slice that cannot pass its own gates does not land.
 

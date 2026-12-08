@@ -1,9 +1,17 @@
 schema: dea.iss.forward-declarations.v1
 declared_by: CR-IS-CAT-03E
-policy: a reference whose target does not yet exist is permitted only when the target
-  catalogue and the owning change request are both named (FOUNDATIONS D5). The target
-  repository dea-catalog-integration-interfaces was re-verified as empty at slice time
-  (2026-11-11); its population lands under CR-IS-CAT-04A/04B in the same programme wave.
+policy: historical register of targets first declared before the IFI catalogue population.
+  A declaration is an active forward reference only while its target is absent from the
+  pinned IFI snapshot. Snapshot membership takes precedence and marks the target resolved.
+  All 623 ISS exposure targets resolve at the IFI commit pinned below; entries are retained
+  for provenance and retain their original owning population CR.
+resolution:
+  status: resolved_against_pinned_snapshot
+  change_request: CR-IS-CAT-03G
+  target_repository: dea-catalog-integration-interfaces
+  target_commit: 66d826baa0e4d43c36081be0c4601da797716867
+  resolved_iss_exposure_targets: 623
+  active_forward_declarations: 0
 forward_declarations:
   - id: dea:integration-interface-api-gateway-public
     target_repo: dea-catalog-integration-interfaces

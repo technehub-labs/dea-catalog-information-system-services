@@ -20,8 +20,8 @@ Established by `CR-IS-CAT-03C`. This document defines what a populated record mu
 | `service_contract.offering` | Non-empty; the capability, functionality or data made available, in contract terms |
 | `service_contract.consumers` | At least one; a service with no consumer is a capability nobody asked for (tenet 2) |
 | `service_contract.contract_status` | One cell of the contract-maturity axis (TAXONOMY 2.4) |
-| `provided_by` | At least one canonical component or service id resolving against the vendored ISC snapshot (criterion 3) |
-| `exposed_via` | Integration interface ids, forward-declared to the IF catalogue when the target has not landed |
+| `provided_by` | At least one canonical component or service ID resolving against the vendored ISC snapshot (criterion 3) |
+| `exposed_via` | Canonical Integration Interface IDs resolving against the pinned IFI snapshot; a forward declaration is permitted only while a target is absent from that snapshot |
 | `specializes` | Present only for platform-runtime records, value `dea:entity-platform-service` (D-6) |
 | `governance.source_and_evidence` | Must contain a `Metamodel clause:` citation and an `Admitting CR:` citation (criterion 4) |
 | `metadata.cr`, `metadata.created_by`, `metadata.created_date` | Provenance, always present |
@@ -40,11 +40,12 @@ Before a record is filed, it must pass the test of FOUNDATIONS 4.1: could two ma
 
 ## 4. Cross-catalogue references
 
-References out of the record resolve under the policy of FOUNDATIONS section 4.4:
+References out of the record resolve under the policy of FOUNDATIONS section 5:
 
-- `provided_by` targets resolve against the vendored snapshot at `docs/is-semantic-architecture/target-id-snapshots.yaml`, pinned to a commit of `dea-catalog-application-components`.
-- `exposed_via` targets are declared in `docs/is-semantic-architecture/forward-declarations.yaml` with the target repository and the owning change request named, until the IF catalogue population lands and they resolve.
-- The registry at `relationships/v1-alpha/relationships.yaml` carries the typed edges (`dea:provides`, `dea:exposes`); record fields are pointers, the registry is the connection assertion (D8).
+- `provided_by` targets resolve against the vendored ISC ID snapshot at `docs/is-semantic-architecture/target-id-snapshots.yaml`, pinned to a commit of `dea-catalog-application-components`.
+- `exposed_via` targets resolve against the vendored IFI ID snapshot in the same file, pinned to a commit of `dea-catalog-integration-interfaces`.
+- A target absent from its pinned snapshot is permitted only when `forward-declarations.yaml` names the target repository and owning change request. A declaration whose target is present in the snapshot is resolved; historical declarations may remain for provenance.
+- The registry at `relationships/v1-alpha/relationships.yaml` carries the typed edges (`dea:provides`, `dea:exposes`). Record fields are pointers; the registry is the connection assertion (D8). For ISS-owned `dea:exposes` edges, the gate checks pointer/assertion consistency in both directions.
 
 ## 5. Provenance
 

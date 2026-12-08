@@ -48,7 +48,8 @@ jobs:
           set -euo pipefail
           python3 scripts/check_record_evidence.py
 
-      - name: "Step 8: Reference integrity (CR-IS-CAT-03E)"
+      - name: "Step 8: Reference integrity (CR-IS-CAT-03E/03G)"
         run: |
           set -euo pipefail
+          python3 -m py_compile scripts/build_target_snapshots.py scripts/check_reference_integrity.py
           python3 scripts/check_reference_integrity.py

@@ -92,6 +92,7 @@ def query(root: Path, args: argparse.Namespace) -> tuple[dict, list[dict]]:
         checks = [
             (args.id is None or rid == args.id),
             (args.text is None or args.text.casefold() in haystack),
+            (args.consumer is None or any(args.consumer.casefold() in value.casefold() for value in consumers)),
             (args.system_class is None or system_class == args.system_class),
             (args.service_kind is None or record.get("service_kind") == args.service_kind),
             (args.consumer_class is None or record.get("consumer_class") == args.consumer_class),
@@ -152,7 +153,7 @@ def query(root: Path, args: argparse.Namespace) -> tuple[dict, list[dict]]:
             "ifi_source_pin": pins.get("dea-catalog-integration-interfaces", ""),
         },
         "query": {
-            "id": args.id, "text": args.text, "system_class": args.system_class,
+            "id": args.id, "text": args.text, "consumer": args.consumer, "system_class": args.system_class,
             "service_kind": args.service_kind, "consumer_class": args.consumer_class,
             "interaction_pattern": args.interaction_pattern,
             "contract_status": args.contract_status, "lifecycle_status": args.lifecycle_status,
@@ -194,6 +195,7 @@ def main() -> int:
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--id", help="exact canonical ISS identifier")
     parser.add_argument("--text", help="case-insensitive substring in ID, name, description, offering or consumers")
+    parser.add_argument("--consumer", help="case-insensitive substring in service_contract.consumers")
     parser.add_argument("--system-class", help="exact system-class tag value")
     parser.add_argument("--service-kind", help="exact service_kind value")
     parser.add_argument("--consumer-class", help="exact consumer_class value")

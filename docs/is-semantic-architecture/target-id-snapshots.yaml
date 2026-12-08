@@ -840,9 +840,6 @@ snapshots:
     dea:information-system-component-workflow-orchestration-platform-workflow-orchestration-executor-component:
       name: "Executor Component (Workflow Orchestration, Workflow Orchestration Platform)"
       source_file: entities/v1-alpha/components/data-and-analytics/components/information-system-component-workflow-orchestration-platform-workflow-orchestration-executor-component/component.yaml
-counts:
-  dea-catalog-application-components: 276
-
   dea-catalog-integration-interfaces:
     dea:integration-interface-agent-orchestrator-internal:
       source_file: entities/v1-alpha/interfaces/agent-orchestration-platform/agent-orchestrator-internal/interface.yaml

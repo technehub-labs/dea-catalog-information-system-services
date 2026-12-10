@@ -714,6 +714,12 @@ A local pass is useful evidence, but the pull request's CI run is the authoritat
 | [dea-web-viewer](https://github.com/technehub-labs/dea-web-viewer) | Exploration and presentation of OpenDEA assets |
 | [dea-governance](https://github.com/technehub-labs/dea-governance) | Catalogue registration and governance coordination |
 
+## 11. Read-only service discovery
+
+The repository provides an offline query utility for repeatable discovery across the 623 admitted service records. It supports exact classification and status filters, provider and interface lookup, text search, one-hop traversal of ISS-owned relationship assertions, and deterministic JSON or CSV output.
+
+Start with the [ISS Query Guide](./docs/QUERY-GUIDE.md). The utility is a read-only projection: service records, the relationship registry and pinned ISC/IFI snapshots remain authoritative. It does not perform live sibling-catalogue queries or infer relationships.
+
 ## 12. Glossary
 
 | Term | Meaning in this catalogue |

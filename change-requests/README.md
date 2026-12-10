@@ -10,9 +10,10 @@ Every change to this catalogue lands through a change request. One CR per PR, wi
 | `CR-IS-CAT-03D` | Population: admit 623 records; resolve ISC forward reference `isc-rel-006` | implemented |
 | `CR-IS-CAT-03E` | Integration: relationship registry, forward declarations and initial reference-integrity gate | implemented |
 | `CR-IS-CAT-03F` | Registration as the canonical `dea:InformationSystemService` catalogue home | landed |
-| `CR-IS-CAT-03G` | Resolve ISS-to-IFI references against a pinned IFI snapshot; verify record pointers against ISS exposure assertions | proposed |
+| `CR-IS-CAT-03G` | Resolve ISS-to-IFI references against a pinned IFI snapshot; verify record pointers against ISS exposure assertions | implemented |
+| `CR-IS-CAT-03H` | Deterministic read-only ISS discovery and relationship query interface | proposed |
 
-The 03B through 03E wave landed as one PR (the population wave) rather than four sequential PRs. The deviation from the one-CR-per-PR convention is documented in those CRs: the taxonomy, record standard and population gates only have meaning against a populated tree, and the four CRs were sliced so each one's gates fail without the next one's content. CR-03F landed as a separate registration change. CR-03G is a separate reference-resolution change and does not alter catalogue records.
+The 03B through 03E wave landed as one PR (the population wave) rather than four sequential PRs. The deviation from the one-CR-per-PR convention is documented in those CRs: the taxonomy, record standard and population gates only have meaning against a populated tree, and the four CRs were sliced so each one's gates fail without the next one's content. CR-03F landed as a separate registration change. CR-03G landed in PR #4 as a separate reference-resolution change and does not alter catalogue records. CR-03H establishes read-only discovery over the admitted ISS population.
 
 ## Documents
 
@@ -23,3 +24,4 @@ The 03B through 03E wave landed as one PR (the population wave) rather than four
 - [CR-IS-CAT-03E: ISS Cross-Catalogue Integration](./CR-IS-CAT-03E-cross-catalogue.md)
 - [CR-IS-CAT-03F: Registration as the ISS Catalogue Home](./CR-IS-CAT-03F-registration.md)
 - [CR-IS-CAT-03G: IFI Reference Resolution](./CR-IS-CAT-03G-ifi-reference-resolution.md)
+- [CR-IS-CAT-03H: Read-only ISS Query Interface](./CR-IS-CAT-03H-read-only-query.md)

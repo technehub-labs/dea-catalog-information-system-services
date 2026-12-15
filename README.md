@@ -166,7 +166,7 @@ The current machine-readable pointer in [metamodel-pointer.yaml](./metamodel-poi
 - Class alias: `ISS`
 - Layer: `L5`
 - Building block: `L5-integration`
-- OpenDEAM pointer version: `v0.7.0`
+- OpenDEAM root-model allocation version: `v0.9.3`
 - Allocation status: `planned`
 - Catalogue status: `populated`
 

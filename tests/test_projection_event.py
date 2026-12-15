@@ -3,10 +3,13 @@ import json
 
 import pytest
 
-from scripts.prepare_opendeam_projection import EVENT_TYPE, EventError, validate_event
-from scripts.prepare_opendeam_projection import _expected_entity_ids
-from scripts.prepare_opendeam_projection import _normalise_repository
-from scripts.prepare_opendeam_projection import project_pointer if False else validate_event
+from scripts.prepare_opendeam_projection import (
+    EVENT_TYPE,
+    EventError,
+    _expected_entity_ids,
+    _normalise_repository,
+    validate_event,
+)
 
 
 REPOSITORY = "technehub-labs/dea-catalog-information-system-services"

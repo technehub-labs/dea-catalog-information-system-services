@@ -1,6 +1,6 @@
 # CR-IS-CAT-04A: CR-024 Adoption and Authoritative Service Declaration
 
-**Status:** proposed for merge; owner confirmation recorded in this change request  
+**Status:** landed; owner confirmation recorded in this change request  
 **Owner confirmer:** Emmanuel A. Otchere (`emmanuel-a-otchere`), catalogue owner/maintainer  
 **Confirmation date:** 2026-12-23  
 **Adoption basis:** CR-024 cross-catalogue referential-integrity declaration contract  
@@ -88,12 +88,12 @@ ISS continues to own its service records and its own relationship assertions. Si
 
 The declaration is grounded in these repository assets:
 
-- `entities/v1-alpha/services/**/service.yaml` — authoritative ISS records.
-- `entities/v1-alpha/services/*/index.yaml` — grouping/navigation indexes.
-- `schemas/information-system-service.schema.json` — identifier, lifecycle and approval enumerations.
-- `docs/RECORD-STANDARD.md` — record evidence and admission requirements.
-- `docs/CROSS-CATALOGUE-REFERENCE-STATUS.md` — immutable ISC/IFI target snapshots and reference-integrity policy.
-- `d06806e6fe2d1083bb90f9727368528476668bc2` — confirmed immutable ISS source snapshot.
+- `entities/v1-alpha/services/**/service.yaml`: authoritative ISS records.
+- `entities/v1-alpha/services/*/index.yaml`: grouping/navigation indexes.
+- `schemas/information-system-service.schema.json`: identifier, lifecycle and approval enumerations.
+- `docs/RECORD-STANDARD.md`: record evidence and admission requirements.
+- `docs/CROSS-CATALOGUE-REFERENCE-STATUS.md`: immutable ISC/IFI target snapshots and reference-integrity policy.
+- `d06806e6fe2d1083bb90f9727368528476668bc2`: confirmed immutable ISS source snapshot.
 
 The catalogue's own CI remains authoritative for validating changes to this declaration. This CR does not assert that a consumer-side validator has accepted the declaration; that acceptance must be recorded by the CR-024 governance/adoption process.
 

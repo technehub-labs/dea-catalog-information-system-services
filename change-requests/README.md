@@ -14,7 +14,7 @@ Every change to this catalogue lands through a change request. One CR per PR, wi
 | `CR-IS-CAT-03H` | Deterministic read-only ISS discovery and relationship query interface | proposed |
 | [CR-IS-CAT-03I](./CR-IS-CAT-03I-opendeam-projection-receiver.md) | OpenDEAM allocation projection receiver | landed |
 | [CR-IS-CAT-03J](./CR-IS-CAT-03J-opendeam-validator-alignment.md) | Align ISS allocation validation to OpenDEAM v0.9.3 | proposed |
-| [CR-IS-CAT-04A](./CR-IS-CAT-04A-cr024-adoption.md) | Confirm authoritative ISS declarations, identity, lifecycle/admission semantics and immutable adoption pin for CR-024 | proposed |
+| [CR-IS-CAT-04A](./CR-IS-CAT-04A-cr024-adoption.md) | Confirm authoritative ISS declarations, identity, lifecycle/admission semantics and immutable adoption pin for CR-024 | landed |
 
 The 03B through 03E wave landed as one PR (the population wave) rather than four sequential PRs. The deviation from the one-CR-per-PR convention is documented in those CRs: the taxonomy, record standard and population gates only have meaning against a populated tree, and the four CRs were sliced so each one's gates fail without the next one's content. CR-03F landed as a separate registration change. CR-03G landed in PR #4 as a separate reference-resolution change and does not alter catalogue records. CR-03H establishes read-only discovery over the admitted ISS population. CR-03I installed the validated root-model projection receiver and its first v0.9.3 projection was merged in PR #7; CR-03J separately aligns catalogue-side stale-pin validation. CR-04A records the ISS owner confirmation required by the central CR-024 adoption register; it does not itself assert consumer-validator acceptance.
 
